@@ -51,9 +51,9 @@ public class ExcelExporter {
     private void createHeader(XSSFSheet sheet) {
         Row headerRow = sheet.createRow(0);
         headerRow.createCell(0).setCellValue("Company");
-        headerRow.createCell(1).setCellValue("Role");
-        headerRow.createCell(2).setCellValue("FullName");
-        headerRow.createCell(3).setCellValue("BirthDate");
+        headerRow.createCell(1).setCellValue("RegistrationNumber");
+        headerRow.createCell(2).setCellValue("Position");
+        headerRow.createCell(3).setCellValue("FullName");
         headerRow.createCell(4).setCellValue("INN");
     }
 
@@ -63,9 +63,9 @@ public class ExcelExporter {
             Row row = sheet.createRow(i + 1);
 
             createCell(row, 0, record.getCompany());
-            createCell(row, 1, translateRole(record.getRole()));
-            createCell(row, 2, record.getFullName());
-            createCell(row, 3, record.getBirthDate());
+            createCell(row, 1, record.getRegistrationNumber());
+            createCell(row, 2, translateRole(record.getRole()));
+            createCell(row, 3, record.getFullName());
             createCell(row, 4, record.getInn());
         }
     }

@@ -24,6 +24,7 @@ public class ExcelCompanyReader {
 
     private static final Logger LOGGER = LogUtils.getLogger(ExcelCompanyReader.class);
     private static final String COMPANY_COLUMN_NAME = "Компания";
+    private static final String REGISTRATION_NUMBER_COLUMN_NAME = "Регистрационный номер";
 
     public List<Company> readCompanies(String filePath) {
         Path path = Paths.get(filePath);
@@ -54,6 +55,11 @@ public class ExcelCompanyReader {
                 throw new IllegalArgumentException("Column 'Компания' was not found in input file.");
             }
 
+            int registrationNumberColumnIndex = findColumnIndex(headerRow, REGISTRATION_NUMBER_COLUMN_NAME);
+            if (registrationNumberColumnIndex < 0) {
+                throw new IllegalArgumentException("Column 'Регистрационный номер' was not found in input file.");
+            }
+
             DataFormatter dataFormatter = new DataFormatter();
             for (int rowIndex = 1; rowIndex <= sheet.getLastRowNum(); rowIndex++) {
                 Row row = sheet.getRow(rowIndex);
@@ -62,9 +68,11 @@ public class ExcelCompanyReader {
                 }
 
                 Cell companyCell = row.getCell(companyColumnIndex);
+                Cell registrationNumberCell = row.getCell(registrationNumberColumnIndex);
                 String companyName = TextUtils.removeExtraSpaces(dataFormatter.formatCellValue(companyCell));
-                if (!companyName.isBlank()) {
-                    companies.add(new Company(companyName));
+                String registrationNumber = TextUtils.removeExtraSpaces(dataFormatter.formatCellValue(registrationNumberCell));
+                if (!companyName.isBlank() || !registrationNumber.isBlank()) {
+                    companies.add(new Company(companyName, registrationNumber));
                 }
             }
         } catch (IOException exception) {

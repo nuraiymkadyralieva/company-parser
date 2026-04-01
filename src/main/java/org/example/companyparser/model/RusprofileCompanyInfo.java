@@ -10,6 +10,9 @@ public class RusprofileCompanyInfo {
     private String ceoRoleTitle;
     private String ceoInn;
     private String officialWebsite;
+    private String leaderLink;
+    private String companyStatus;
+    private boolean organizationManager;
 
     public RusprofileCompanyInfo() {
     }
@@ -20,6 +23,15 @@ public class RusprofileCompanyInfo {
         this.ceoRoleTitle = ceoRoleTitle;
         this.ceoInn = ceoInn;
         this.officialWebsite = officialWebsite;
+    }
+
+    public RusprofileCompanyInfo(String companyName, String ceoFullName, String ceoRoleTitle, String ceoInn, String leaderLink, boolean organizationManager) {
+        this.companyName = companyName;
+        this.ceoFullName = ceoFullName;
+        this.ceoRoleTitle = ceoRoleTitle;
+        this.ceoInn = ceoInn;
+        this.leaderLink = leaderLink;
+        this.organizationManager = organizationManager;
     }
 
     public String getCompanyName() {
@@ -54,12 +66,36 @@ public class RusprofileCompanyInfo {
         this.ceoInn = ceoInn;
     }
 
+    public String getLeaderLink() {
+        return leaderLink;
+    }
+
     public String getOfficialWebsite() {
         return officialWebsite;
     }
 
     public void setOfficialWebsite(String officialWebsite) {
         this.officialWebsite = officialWebsite;
+    }
+
+    public void setLeaderLink(String leaderLink) {
+        this.leaderLink = leaderLink;
+    }
+
+    public String getCompanyStatus() {
+        return companyStatus;
+    }
+
+    public void setCompanyStatus(String companyStatus) {
+        this.companyStatus = companyStatus;
+    }
+
+    public boolean isOrganizationManager() {
+        return organizationManager;
+    }
+
+    public void setOrganizationManager(boolean organizationManager) {
+        this.organizationManager = organizationManager;
     }
 
     @Override
@@ -70,6 +106,9 @@ public class RusprofileCompanyInfo {
                 + ", ceoRoleTitle='" + ceoRoleTitle + '\''
                 + ", ceoInn='" + ceoInn + '\''
                 + ", officialWebsite='" + officialWebsite + '\''
+                + ", leaderLink='" + leaderLink + '\''
+                + ", companyStatus='" + companyStatus + '\''
+                + ", organizationManager=" + organizationManager
                 + '}';
     }
 }

@@ -8,6 +8,7 @@ import java.util.Objects;
 public class PersonRecord {
 
     private String company;
+    private String registrationNumber;
     private String role;
     private String fullName;
     private String birthDate;
@@ -30,6 +31,14 @@ public class PersonRecord {
 
     public void setCompany(String company) {
         this.company = company;
+    }
+
+    public String getRegistrationNumber() {
+        return registrationNumber;
+    }
+
+    public void setRegistrationNumber(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
     }
 
     public String getRole() {
@@ -73,6 +82,7 @@ public class PersonRecord {
             return false;
         }
         return Objects.equals(company, that.company)
+                && Objects.equals(registrationNumber, that.registrationNumber)
                 && Objects.equals(role, that.role)
                 && Objects.equals(fullName, that.fullName)
                 && Objects.equals(birthDate, that.birthDate)
@@ -81,6 +91,6 @@ public class PersonRecord {
 
     @Override
     public int hashCode() {
-        return Objects.hash(company, role, fullName, birthDate, inn);
+        return Objects.hash(company, registrationNumber, role, fullName, birthDate, inn);
     }
 }

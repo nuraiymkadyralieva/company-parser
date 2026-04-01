@@ -2,9 +2,6 @@ package org.example.companyparser.util;
 
 import java.util.Locale;
 
-/**
- * Утилиты для безопасной работы со строками.
- */
 public final class TextUtils {
 
     private TextUtils() {
@@ -12,7 +9,7 @@ public final class TextUtils {
 
     public static String normalize(String text) {
         return safeLower(removeExtraSpaces(text))
-                .replace('ё', 'е');
+                .replace('\u0451', '\u0435');
     }
 
     public static String safeLower(String text) {

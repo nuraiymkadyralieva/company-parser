@@ -1,16 +1,14 @@
 package org.example.companyparser;
 
 import org.example.companyparser.config.AppConfig;
-import org.example.companyparser.config.SeleniumConfig;
 import org.example.companyparser.export.ExcelExporter;
 import org.example.companyparser.model.Company;
 import org.example.companyparser.model.PersonRecord;
-import org.example.companyparser.parser.RusprofileParser;
-import org.example.companyparser.parser.WhoiswhoParser;
-import org.example.companyparser.service.ParserOrchestrator;
+import org.example.companyparser.parser.RusprofileHtmlParser;
+import org.example.companyparser.service.HtmlParserOrchestrator;
 import org.example.companyparser.util.ExcelCompanyReader;
+import org.example.companyparser.util.FailedCompanyWriter;
 import org.example.companyparser.util.LogUtils;
-import org.openqa.selenium.WebDriver;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,15 +23,14 @@ public class Main {
     private static final Logger LOGGER = LogUtils.getLogger(Main.class);
 
     public static void main(String[] args) {
-        WebDriver driver = null;
-
         try {
             LOGGER.info("Starting Company Parser...");
             AppConfig config = AppConfig.load();
             LOGGER.info("Configuration loaded successfully.");
             LOGGER.info("Input file: " + config.getInputFile());
             LOGGER.info("Output file: " + config.getOutputFile());
-            LOGGER.info("Headless mode: " + config.isHeadless());
+            LOGGER.info("Failed companies file: " + config.getFailedCompaniesFile());
+            LOGGER.info("Non-active companies file: " + config.getNonActiveCompaniesFile());
 
             ExcelCompanyReader companyReader = new ExcelCompanyReader();
             List<Company> allCompanies = companyReader.readCompanies(config.getInputFile());
@@ -47,32 +44,29 @@ public class Main {
             List<Company> companies = limitCompanies(allCompanies, config.getMaxCompanies());
             LOGGER.info("Number of companies after limit: " + companies.size());
 
-            LOGGER.info("Starting Chrome...");
-            driver = SeleniumConfig.createDriver(config);
-
-            RusprofileParser rusprofileParser = new RusprofileParser(config);
-            WhoiswhoParser whoiswhoParser = new WhoiswhoParser(config);
-            ParserOrchestrator orchestrator = new ParserOrchestrator(
+            ExcelExporter exporter = new ExcelExporter();
+            FailedCompanyWriter failedCompanyWriter = new FailedCompanyWriter();
+            RusprofileHtmlParser rusprofileParser = new RusprofileHtmlParser(config);
+            LOGGER.info("Checking Rusprofile availability before processing...");
+            try {
+                rusprofileParser.verifyAvailability();
+                LOGGER.info("Rusprofile is available. Starting processing.");
+            } catch (Exception exception) {
+                LOGGER.warning("Rusprofile availability check failed, continuing anyway: " + exception.getMessage());
+            }
+            HtmlParserOrchestrator orchestrator = new HtmlParserOrchestrator(
                     rusprofileParser,
-                    whoiswhoParser,
+                    exporter,
+                    failedCompanyWriter,
                     config
             );
 
-            List<PersonRecord> records = orchestrator.processCompanies(driver, companies);
-
-            LOGGER.info("Exporting result to Excel: " + config.getOutputFile());
-            ExcelExporter exporter = new ExcelExporter();
-            exporter.export(records, config.getOutputFile());
+            List<PersonRecord> records = orchestrator.processCompanies(companies);
 
             LOGGER.info("Total results saved: " + records.size());
             LOGGER.info("Result file saved to: " + config.getOutputFile());
         } catch (Exception exception) {
             LOGGER.severe("Application finished with error: " + exception.getMessage());
-        } finally {
-            if (driver != null) {
-                LOGGER.info("Closing browser...");
-                driver.quit();
-            }
         }
     }
 

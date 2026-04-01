@@ -18,6 +18,8 @@ public class AppConfig {
 
     private static final String DEFAULT_INPUT_FILE = "input/companies.xlsx";
     private static final String DEFAULT_OUTPUT_FILE = "output/result.xlsx";
+    private static final String DEFAULT_FAILED_COMPANIES_FILE = "output/failed_companies.txt";
+    private static final String DEFAULT_NON_ACTIVE_COMPANIES_FILE = "output/non_active_companies.txt";
     private static final int DEFAULT_MAX_COMPANIES = 10;
     private static final int DEFAULT_PAGE_LOAD_TIMEOUT_SECONDS = 20;
     private static final int DEFAULT_ELEMENT_WAIT_SECONDS = 10;
@@ -29,6 +31,8 @@ public class AppConfig {
 
     private final String inputFile;
     private final String outputFile;
+    private final String failedCompaniesFile;
+    private final String nonActiveCompaniesFile;
     private final int maxCompanies;
     private final int pageLoadTimeoutSeconds;
     private final int elementWaitSeconds;
@@ -41,6 +45,8 @@ public class AppConfig {
     private AppConfig(
             String inputFile,
             String outputFile,
+            String failedCompaniesFile,
+            String nonActiveCompaniesFile,
             int maxCompanies,
             int pageLoadTimeoutSeconds,
             int elementWaitSeconds,
@@ -52,6 +58,8 @@ public class AppConfig {
     ) {
         this.inputFile = inputFile;
         this.outputFile = outputFile;
+        this.failedCompaniesFile = failedCompaniesFile;
+        this.nonActiveCompaniesFile = nonActiveCompaniesFile;
         this.maxCompanies = maxCompanies;
         this.pageLoadTimeoutSeconds = pageLoadTimeoutSeconds;
         this.elementWaitSeconds = elementWaitSeconds;
@@ -79,6 +87,8 @@ public class AppConfig {
         return new AppConfig(
                 readString(properties, "app.inputFile", DEFAULT_INPUT_FILE),
                 readString(properties, "app.outputFile", DEFAULT_OUTPUT_FILE),
+                readString(properties, "app.failedCompaniesFile", DEFAULT_FAILED_COMPANIES_FILE),
+                readString(properties, "app.nonActiveCompaniesFile", DEFAULT_NON_ACTIVE_COMPANIES_FILE),
                 readInt(properties, "app.maxCompanies", DEFAULT_MAX_COMPANIES),
                 readInt(properties, "app.pageLoadTimeoutSeconds", DEFAULT_PAGE_LOAD_TIMEOUT_SECONDS),
                 readInt(properties, "app.elementWaitSeconds", DEFAULT_ELEMENT_WAIT_SECONDS),
@@ -96,6 +106,14 @@ public class AppConfig {
 
     public String getOutputFile() {
         return outputFile;
+    }
+
+    public String getFailedCompaniesFile() {
+        return failedCompaniesFile;
+    }
+
+    public String getNonActiveCompaniesFile() {
+        return nonActiveCompaniesFile;
     }
 
     public int getMaxCompanies() {
